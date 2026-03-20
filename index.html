@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USA Premium Rewards - Exclusive Giveaways</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Inter:wght@300;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0071e3;
+            --accent: #ff3b30;
+            --success: #34c759;
+            --dark: #1d1d1f;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #f5f5f7; 
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Top Header & Telegram */
+        .header {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+        }
+        .logo { font-family: 'Montserrat'; font-weight: 800; font-size: 22px; color: var(--primary); letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+        .telegram-btn {
+            background: #0088cc;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        /* Animated Ticker */
+        .ticker-container {
+            background: var(--dark);
+            color: #fff;
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .ticker-wrap { display: flex; overflow: hidden; }
+        .ticker-move {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 35s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+        }
+        .hero h1 { font-family: 'Montserrat'; font-size: 42px; font-weight: 800; margin-bottom: 15px; color: #111; }
+        .hero p { font-size: 18px; color: #555; max-width: 700px; margin: auto; line-height: 1.6; }
+
+        .container { max-width: 1200px; margin: auto; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; }
+        .main-content { flex: 1; min-width: 300px; }
+        .sidebar { width: 180px; }
+
+        /* Offer Cards */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .card:hover { transform: scale(1.03); box-shadow: 0 20px 50px rgba(0,0,0,0.12); }
+        .card img { width: 100%; height: 230px; object-fit: cover; }
+        .card-body { padding: 25px; text-align: center; }
+        .card-body h3 { font-weight: 700; margin-bottom: 10px; font-size: 20px; }
+        .card-body p { font-size: 14px; color: #666; margin-bottom: 20px; }
+        
+        .claim-btn {
+            background: linear-gradient(180deg, #0071e3 0%, #005bb5 100%);
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: block;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,113,227,0.3);
+            transition: 0.3s;
+        }
+        .claim-btn:hover { filter: brightness(1.1); box-shadow: 0 6px 20px rgba(0,113,227,0.5); }
+
+        /* Social Proof Pop-up */
+        .notif-popup {
+            position: fixed;
+            bottom: 30px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10000;
+            max-width: 320px;
+            animation: slideIn 0.5s ease-out;
+            border-left: 6px solid var(--success);
+        }
+        @keyframes slideIn { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .notif-popup img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+
+        /* Comment Section */
+        .comments-container {
+            margin-top: 60px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+        }
+        .comment-item {
+            display: flex;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .comment-item img { width: 50px; height: 50px; border-radius: 50%; }
+        .comment-author { font-weight: 700; color: #111; font-size: 15px; }
+        .comment-text { font-size: 14px; color: #444; margin-top: 4px; line-height: 1.4; }
+        .comment-meta { font-size: 12px; color: #999; margin-top: 8px; }
+
+        /* Verification Modal */
+        #verify-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 10002;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .v-modal {
+            background: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .v-loader {
+            width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid var(--primary);
+            border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .btn-bottom-container { text-align: center; margin-top: 50px; padding: 40px; background: #fff; border-radius: 24px; }
+        .direct-link-btn {
+            background: var(--dark);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin: 10px;
+            transition: 0.3s;
+        }
+        .direct-link-btn:hover { background: var(--primary); transform: translateY(-3px); }
+
+        .ad-space { margin: 25px 0; text-align: center; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 30px; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Social Bar Ads -->
+    <script src="https://pl28867155.effectivegatecpm.com/f5/14/ef/f514ef974ccdffafc757eb1cf80ed16a.js"></script>
+
+    <header class="header">
+        <div class="logo">USA<span>REWARDS</span></div>
+        <a href="https://t.me/+x6FDZ0s35oU0ZmU1" class="telegram-btn">
+            <i class="fab fa-telegram"></i> Telegram
+        </a>
+    </header>
+
+    <div class="ticker-container">
+        <div class="ticker-wrap">
+            <div class="ticker-move">
+                ✨ CONGRATS! Emma S. from Ohio just won $1,000 CashApp! &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; ⚡ LIMITED: 4 Lululemon Gift Cards remaining for today! &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 🍕 FREE: Grab your $1000 Pizza Voucher before it expires! &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; ✅ VERIFIED: All offers are 100% genuine for USA Residents.
+            </div>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>Premium USA Giveaways</h1>
+        <p>Your trusted portal for the biggest rewards. Choose your offer below and follow the instructions to claim your gift instantly.</p>
+    </div>
+
+    <div class="container">
+        <!-- Banner 728x90 -->
+        <div class="ad-space">
+            <script>
+                atOptions = { 'key' : '24e8c9464e398c6c3d81d2611dfe4003', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/24e8c9464e398c6c3d81d2611dfe4003/invoke.js"></script>
+        </div>
+
+        <div class="main-content">
+            <div class="offer-grid">
+                <!-- Card 1 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Lululemon">
+                    <div class="card-body">
+                        <h3>Lululemon Gift Card</h3>
+                        <p>Get a chance to win a Lululemon Gift Card NOW!</p>
+                        <a href="javascript:void(0)" onclick="openVerify('https://smrturl.co/a/s94688418ae/15720?s1=ds')" class="claim-btn">Claim Card</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1593672715438-d88a75639fac?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="CashApp">
+                    <div class="card-body">
+                        <h3>$1,000 CashApp</h3>
+                        <p>Enter your email to have chance to win $1,000 CashApp Gift Card!</p>
+                        <a href="javascript:void(0)" onclick="openVerify('https://smrturl.co/a/s94688418ae/16024?s1=fgr')" class="claim-btn">Get Cash</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cash750">
+                    <div class="card-body">
+                        <h3>$750 CashApp</h3>
+                        <p>Your chance to get $750 in your CashApp immediately!</p>
+                        <a href="javascript:void(0)" onclick="openVerify('https://smrturl.co/a/s94688418ae/11788?s1=de')" class="claim-btn">Claim $750</a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pizza">
+                    <div class="card-body">
+                        <h3>$1,000 Pizza Vouchers</h3>
+                        <p>1000 in Pizza? Yes, check here HOW!</p>
+                        <a href="javascript:void(0)" onclick="openVerify('https://smrturl.co/a/s94688418ae/19347?s1=ds')" class="claim-btn">Get Pizza</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ad 300x250 -->
+            <div class="ad-space">
+                <script>
+                    atOptions = { 'key' : '28ca2405c244ce1b91181c2d096226a0', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+                </script>
+                <script src="https://www.highperformanceformat.com/28ca2405c244ce1b91181c2d096226a0/invoke.js"></script>
+            </div>
+
+            <!-- Native Banner Ad -->
+            <div class="ad-space">
+                <script async="async" data-cfasync="false" src="https://pl28889414.effectivegatecpm.com/65f86e33ca7d53764823c30eae8c7bb2/invoke.js" ></script>
+                <div id="container-65f86e33ca7d53764823c30eae8c7bb2"></div>
+            </div>
+
+            <!-- Bottom Direct Buttons -->
+            <div class="btn-bottom-container">
+                <h2>All Offer Access Now</h2>
+                <p style="margin-bottom: 20px; color: #666;">Get access to the premium giveaway portal</p>
+                <a href="https://www.effectivegatecpm.com/qffirhxr?key=c8894c7791b19362d2b110387867e48e" class="direct-link-btn">Access Link 1</a>
+                <a href="https://www.effectivegatecpm.com/tru603yir?key=79cd343e10bd6fb85a3dae1fcbd77540" class="direct-link-btn">Access Link 2</a>
+            </div>
+
+            <!-- Comment Section -->
+            <div class="comments-container">
+                <h3><i class="fas fa-comments"></i> Real-time Reviews (84)</h3>
+                <div id="comment-list"></div>
+            </div>
+        </div>
+
+        <aside class="sidebar desktop-only">
+            <!-- Sidebar Ad 160x600 -->
+            <script>
+                atOptions = { 'key' : '058078357aac4534e50d753945d2b67a', 'format' : 'iframe', 'height' : 600, 'width' : 160, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/058078357aac4534e50d753945d2b67a/invoke.js"></script>
+        </aside>
+    </div>
+
+    <!-- Live Social Proof Notification -->
+    <div id="notif-area"></div>
+
+    <!-- Popunder Ad -->
+    <script src="https://pl28866743.effectivegatecpm.com/75/84/1e/75841edc73582b3c7a7fa128d0aa586b.js"></script>
+
+    <!-- Verification Modal -->
+    <div id="verify-overlay">
+        <div class="v-modal">
+            <div class="v-loader"></div>
+            <h2 id="v-title">Connecting...</h2>
+            <p id="v-p">Authenticating your request with our server.</p>
+        </div>
+    </div>
+
+    <!-- Histats -->
+    <script type="text/javascript">var _Hasync= _Hasync|| []; _Hasync.push(['Histats.start', '1,4879532,4,0,0,0,00010000']); _Hasync.push(['Histats.fasi', '1']); _Hasync.push(['Histats.track_hits', '']); (function() { var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true; hs.src = ('//s10.histats.com/js15_as.js'); (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs); })();</script>
+
+    <script>
+        // Data for Dynamic Content
+        const names = ["Olivia", "Liam", "Ava", "Noah", "Isabella", "James", "Sophia", "Lucas", "Mia", "Ethan", "Charlotte", "Mason"];
+        const states = ["NY", "CA", "TX", "FL", "IL", "PA", "OH", "GA", "NC", "MI"];
+        const rewardNames = ["$1000 CashApp", "Lululemon Card", "$750 Reward", "Pizza Voucher"];
+        const avatars = Array.from({length: 70}, (_, i) => `https://i.pravatar.cc/100?img=${i+1}`);
+
+        // Social Proof Logic
+        function triggerNotif() {
+            const name = names[Math.floor(Math.random() * names.length)];
+            const state = states[Math.floor(Math.random() * states.length)];
+            const reward = rewardNames[Math.floor(Math.random() * rewardNames.length)];
+            const img = avatars[Math.floor(Math.random() * avatars.length)];
+            
+            const area = document.getElementById('notif-area');
+            area.innerHTML = `
+                <div class="notif-popup">
+                    <img src="${img}" alt="user">
+                    <div>
+                        <div style="font-weight:700; font-size:14px;">${name} from ${state}</div>
+                        <div style="font-size:13px; color:#555;">Just claimed ${reward}!</div>
+                        <div style="font-size:11px; color:var(--success); font-weight:600;">✅ Verified</div>
+                    </div>
+                </div>
+            `;
+            setTimeout(() => area.innerHTML = '', 5000);
+        }
+        setInterval(triggerNotif, 8000);
+
+        // Verification Modal Logic
+        function openVerify(url) {
+            const overlay = document.getElementById('verify-overlay');
+            const title = document.getElementById('v-title');
+            const p = document.getElementById('v-p');
+            overlay.style.display = 'flex';
+            
+            setTimeout(() => { title.innerText = "IP Verified..."; p.innerText = "Scanning available slots for your region..."; }, 1500);
+            setTimeout(() => { title.innerText = "Slot Found!"; p.innerText = "Redirecting to secure claiming page..."; }, 3000);
+            setTimeout(() => { window.location.href = url; }, 4500);
+        }
+
+        // Generate 50 Realistic Comments
+        const commentList = document.getElementById('comment-list');
+        const feedback = [
+            "Was skeptical at first, but I actually got the $750 in my account! Thanks!",
+            "Lululemon card worked perfectly. Just bought a new yoga set.",
+            "This is the only legit site for USA residents. Highly recommend.",
+            "Just received the $1000 CashApp. My kids are going to have a great dinner!",
+            "Took about 5 minutes for verification, but it's worth it.",
+            "I'm from Florida and it worked for me. Make sure to use your real email.",
+            "Finally! I've been looking for a real pizza voucher for so long.",
+            "Everything is smooth and easy. 5 stars from me!",
+            "I won the Lululemon card! Best giveaway ever.",
+            "Make sure to follow the steps correctly, it definitely works."
+        ];
+
+        for(let i=0; i<50; i++) {
+            const name = names[Math.floor(Math.random() * names.length)] + " " + states[Math.floor(Math.random() * states.length)];
+            const text = feedback[Math.floor(Math.random() * feedback.length)];
+            const avatar = avatars[Math.floor(Math.random() * avatars.length)];
+            const time = Math.floor(Math.random() * 55) + 2;
+
+            commentList.innerHTML += `
+                <div class="comment-item">
+                    <img src="${avatar}" alt="user">
+                    <div>
+                        <div class="comment-author">${name}</div>
+                        <div class="comment-text">${text}</div>
+                        <div class="comment-meta">${time} minutes ago · <span style="color:var(--primary); cursor:pointer;">Like</span> · <span style="color:var(--primary); cursor:pointer;">Reply</span></div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
